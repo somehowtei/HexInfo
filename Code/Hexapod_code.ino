@@ -3,7 +3,7 @@
 #include <Adafruit_PWMServoDriver.h>
 
 Adafruit_PWMServoDriver PWM_left(0x40); //vedere din fata(cum te uiti la hexapod)
-Adafruit_PWMServoDriver PWM_right(0x40); //vedere din fata(cum te uiti la hexapod)
+Adafruit_PWMServoDriver PWM_right(0x41); //vedere din fata(cum te uiti la hexapod)
 
 int chRightLeg1_Hip=0;
 int chRightLeg1_Knee=1;
@@ -110,7 +110,7 @@ void Position2(Adafruit_PWMServoDriver &pwm, int chKnee, int chFoot) //position 
   SetAngle(pwm, chFoot, Foot_angle);
 } 
 
-void Position3(Adafruit_PWMServoDriver &pwm, int chKnee, int chFoot) //position 1 for left legs
+void Position3(Adafruit_PWMServoDriver &pwm, int chKnee, int chFoot) //position 3 for right legs
 {
   float Va_angle;
   float Vb_angle;
@@ -128,7 +128,7 @@ void Position3(Adafruit_PWMServoDriver &pwm, int chKnee, int chFoot) //position 
   SetAngle(pwm, chFoot, Foot_angle);
 } 
 
-void Position4(Adafruit_PWMServoDriver &pwm, int chKnee, int chFoot) //position 2 for left legs, HORIZONTAL position
+void Position4(Adafruit_PWMServoDriver &pwm, int chKnee, int chFoot) //position 4 for right legs, HORIZONTAL position
 {
   float Va_angle;
   float Vb_angle;
@@ -185,6 +185,7 @@ void loop()
   {
     Position2(PWM_left, chLeftLeg3_Knee, chLeftLeg3_Foot);
   }
+
   
   MoveHip(PWM_right, chRightLeg1_Hip, hip[3]);
   if(hip[3].direction==1)
@@ -213,5 +214,4 @@ void loop()
   {
     Position3(PWM_right, chRightLeg3_Knee, chRightLeg3_Foot);
   }
-  
 }
